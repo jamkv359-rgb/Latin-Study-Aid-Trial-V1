@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Additional Resources</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .container {
+    width: min(1000px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  h1 { margin: 0; }
+
+  .intro, .resource {
+    padding: 24px;
+    box-sizing: border-box;
+  }
+
+  .intro p { margin: 0; line-height: 1.6; color: var(--text); }
+
+  .resource h2 {
+    margin: 0 0 8px;
+    color: var(--accent-text, var(--accent));
+  }
+
+  .resource > p {
+    margin: 0 0 16px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .meta li {
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface-sunken);
+    border: 1px solid var(--border);
+    border-radius: var(--r-pill);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .actions a, .actions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+
+  .preview {
+    margin-top: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--surface-sunken);
+  }
+
+  .preview[hidden] { display: none; }
+
+  .preview iframe {
+    display: block;
+    width: 100%;
+    height: min(78vh, 900px);
+    border: 0;
+    background: #ffffff;
+  }
+
+  .preview-note {
+    margin: 0;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  .preview-note a { color: var(--accent-text, var(--accent)); }
+
+  @media (max-width: 560px) {
+    .intro, .resource { padding: 18px; }
+    .actions > * { flex: 1 1 100%; justify-content: center; }
+  }
+</style>
+<script src="./themeEngine.js"></script>
+<script src="./ui.js"></script>
+<script src="./interact.js"></script>
+</head>
+<body data-page-type="base">
+<img class="banner" src="banner2.png" alt="" style="width: 100%; position: fixed; height: 10vh; object-fit: cover; top: 0; left: 0; z-index: 9999;">
+
+<div style="margin-top: 10vh;" class="container">
+  <header>
+    <h1>Additional Resources</h1>
+    <div style="color: var(--muted); margin: 5px 0 10px;"><span id="username-greet"></span>Verb tables to preview, print and keep.</div>
+    <div class="interact" style="background: var(--card); border: 1px solid var(--border); border-radius: var(--r-pill); width: fit-content; padding: 5px 15px; margin-bottom: 8px;"></div>
+  </header>
+
+  <section class="category-card intro">
+    <p>These study sheets go alongside the Grammar Course and the verb-ending drills. Preview a file here without leaving the site, then download it to print or fill in.</p>
+  </section>
+
+  <section class="category-card resource" aria-labelledby="notesTitle">
+    <h2 id="notesTitle">Indicative Mood Verb Table</h2>
+    <p>A colour-coded reference for the four conjugations (porto, doceo, duco, audio): the indicative mood in the active and passive, followed by participles, the gerundive, gerunds and supines. Written as Year 10 revision notes.</p>
+    <ul class="meta" aria-label="File details">
+      <li>PDF</li>
+      <li>3 pages</li>
+      <li>223 KB</li>
+    </ul>
+    <div class="actions">
+      <button type="button" class="btn-primary" data-preview="notesPreview" aria-expanded="false" aria-controls="notesPreview">Preview</button>
+      <a class="btn-secondary" href="resources/yr10-personal-notes.pdf" download>Download PDF</a>
+      <a class="btn-ghost" href="resources/yr10-personal-notes.pdf" target="_blank" rel="noopener">Open in a new tab</a>
+    </div>
+    <div class="preview" id="notesPreview" hidden>
+      <iframe title="Preview: Indicative Mood Verb Table" data-src="resources/yr10-personal-notes.pdf#view=FitH"></iframe>
+      <p class="preview-note">Preview not showing? Some phones and tablets cannot display PDFs inside a page. <a href="resources/yr10-personal-notes.pdf" target="_blank" rel="noopener">Open the PDF in a new tab</a> instead.</p>
+    </div>
+  </section>
+
+  <section class="category-card resource" aria-labelledby="practiceTitle">
+    <h2 id="practiceTitle">Blank Latin Verb Practice Sheets</h2>
+    <p>Empty conjugation tables to fill in: the present and perfect systems in the active and passive indicative for all four conjugations, and the present subjunctive. Print the PDF, or download the Word file to type into it.</p>
+    <ul class="meta" aria-label="File details">
+      <li>PDF and Word (.docx)</li>
+      <li>5 pages</li>
+      <li>264 KB PDF, 38 KB Word</li>
+    </ul>
+    <div class="actions">
+      <button type="button" class="btn-primary" data-preview="practicePreview" aria-expanded="false" aria-controls="practicePreview">Preview</button>
+      <a class="btn-secondary" href="resources/blank-latin-verb-practice-sheets.pdf" download>Download PDF</a>
+      <a class="btn-secondary" href="resources/blank-latin-verb-practice-sheets.docx" download>Download Word</a>
+      <a class="btn-ghost" href="resources/blank-latin-verb-practice-sheets.pdf" target="_blank" rel="noopener">Open in a new tab</a>
+    </div>
+    <div class="preview" id="practicePreview" hidden>
+      <iframe title="Preview: Blank Latin Verb Practice Sheets" data-src="resources/blank-latin-verb-practice-sheets.pdf#view=FitH"></iframe>
+      <p class="preview-note">The preview shows the PDF version. Preview not showing? <a href="resources/blank-latin-verb-practice-sheets.pdf" target="_blank" rel="noopener">Open the PDF in a new tab</a> instead.</p>
+    </div>
+  </section>
+
+  <section class="category-card resource" aria-labelledby="creditTitle">
+    <h2 id="creditTitle">About these resources</h2>
+    <p>These sheets are original LSA material and are covered by the copyright notice on the <a href="./about.html#copyright" style="color: var(--accent-text, var(--accent));">About &amp; Credits</a> page. They are provided for personal study.</p>
+  </section>
+</div>
+
+<script src="./achievementData.js"></script>
+<script>
+document.querySelectorAll("[data-preview]").forEach(button => {
+    const panel = document.getElementById(button.dataset.preview);
+    const frame = panel.querySelector("iframe");
+
+    button.addEventListener("click", () => {
+        const opening = panel.hidden;
+        // The PDF is only requested the first time it is opened.
+        if (opening && !frame.src) frame.src = frame.dataset.src;
+        panel.hidden = !opening;
+        button.setAttribute("aria-expanded", String(opening));
+        button.textContent = opening ? "Hide preview" : "Preview";
+        if (opening) panel.scrollIntoView({ behavior: LSA_UI.reduced() ? "auto" : "smooth", block: "nearest" });
+    });
+});
+</script>
+</body>
+</html>
