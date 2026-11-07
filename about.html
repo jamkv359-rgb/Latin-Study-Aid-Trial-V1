@@ -163,6 +163,78 @@
     text-transform: uppercase;
     color: var(--muted);
   }
+
+
+  /* Expandable sections: native details elements, so they work from the keyboard and without scripts */
+  details > summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    user-select: none;
+  }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: rotate(-45deg);
+    transition: transform var(--dur, 0.2s) var(--ease-out, ease);
+  }
+  details[open] > summary::before { transform: rotate(45deg); }
+  details > summary:hover::before { border-color: var(--accent); }
+
+  .part-title {
+    margin: 0;
+    flex: 1;
+    padding-bottom: 8px;
+    font-size: 22px;
+    border-bottom: 1px solid var(--border);
+  }
+  .part > summary { align-items: flex-start; padding-top: 8px; }
+  .part > summary::before { margin-top: 10px; }
+  .part-body {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 20px;
+  }
+  .fold-title {
+    margin: 0;
+    font-size: 18px;
+    color: var(--accent-text, var(--accent));
+  }
+  .fold-body { margin-top: 14px; }
+  .fold-body h4 { margin: 16px 0 4px; }
+  .fold-body ul { margin: 8px 0 0; padding-left: 22px; }
+  .person > summary { flex-wrap: wrap; row-gap: 2px; }
+  .person .role { margin: 0 0 0 auto; }
+  .about-col .category-card { padding: 18px 24px; }
+
+  .page-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding: 14px 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+  }
+  .page-nav-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .page-nav-links a { color: var(--accent-text, var(--accent)); font-size: 14px; font-weight: 600; text-decoration: none; }
+  .page-nav-links a:hover { text-decoration: underline; }
+  .page-nav-actions { display: flex; gap: 8px; }
+  .page-nav-actions button { padding: 6px 14px; font-size: 13px; }
+
+  @media print {
+    .page-nav { display: none; }
+  }
 </style>
 <script src="./themeEngine.js"></script>
 <script src="./ui.js"></script>
@@ -176,311 +248,419 @@
     <div style="color:var(--muted); margin: 5px 0px 10px 0px"><span id="username-greet"></span>This is us~</div>
     <div class='interact' style= "background: var(--card); border: 1px solid var(--border); border-radius: calc(15px * var(--radius-mult-tl, var(--radius-mult, 1))) calc(15px * var(--radius-mult-tr, var(--radius-mult, 1))) calc(15px * var(--radius-mult-br, var(--radius-mult, 1))) calc(15px * var(--radius-mult-bl, var(--radius-mult, 1))); width: fit-content; padding: 5px 15px 5px 15px; margin-bottom: 24px;"></div>
   </header>
-   <section class="dashboard-grid card">
-      <h2>This website's vocabulary is built around Latin Study Aid's own course and the DCC Core Vocabulary.</h2>
-    </section>
-
-    <section class="category-card">
-      <h2 class="collapsible-header" id="whatIsHeader">What is Latin Study Aid?</h2>
-      <div id="whatIsBody" class="info-section">
-        <p>Latin Study Aid (LSA) is a free, non-commercial interactive platform for learning and revising Latin.</p>
-        <p>LSA combines vocabulary, grammar, translation, games, flashcards, progress tracking and personalised revision tools within a single learning environment. Rather than treating Latin vocabulary and grammar as static lists or tables, LSA uses structured data to generate interactive learning activities dynamically.</p>
-        <p>The project was originally created as a personal programming project and has developed into a broader educational resource with support from the Camberwell Grammar School Latin Department.</p>
-        <p>LSA is designed to complement existing Latin courses and resources rather than replace them.</p>
-      </div>
-    </section>
-
-    <section class="category-card">
-      <h2 class="collapsible-header" id="ideaHeader">The idea behind LSA</h2>
-      <div id="ideaBody" class="info-section">
-        <p>Latin has an enormous amount of existing educational material, but the experience of studying it can involve moving between vocabulary lists, textbooks, grammar tables, worksheets and separate revision tools.</p>
-        <p>LSA explores a different approach: the data contains the information; the learning engine turns that information into an interactive experience.</p>
-        <p>A structured vocabulary entry can therefore be used to generate a flashcard, vocabulary test, game, search result, progress record or personalised revision recommendation without each activity requiring its own separate database.</p>
-        <p>This architecture also allows new resources and learning activities to be added without rebuilding the entire platform.</p>
-      </div>
-    </section>
-
-    <section class="category-card">
-      <h2 class="collapsible-header" id="includesHeader">What LSA currently includes</h2>
-      <div id="includesBody" class="info-section">
-        <h3>Vocabulary</h3>
-        <ul>
-          <li>Vocabulary database</li>
-          <li>Type-in vocabulary testing</li>
-          <li>Various vocabulary games</li>
-          <li>Vocabulary search and filtering</li>
-          <li>Semantic-domain classification</li>
-          <li>Personalised vocabulary revision</li>
-        </ul>
-        <h3>Grammar</h3>
-        <ul>
-          <li>Latin Study Aid Grammar Course: a 14-unit progressive course, linked to the vocabulary tools and grammar drills</li>
-          <li>Noun declension practice</li>
-          <li>Pronoun practice</li>
-          <li>Verb-ending practice</li>
-          <li>Verb conjugation tables</li>
-          <li>Verb parsing</li>
-          <li>Grammar progress tracking</li>
-        </ul>
-        <h3>Progress &amp; Personalisation</h3>
-        <ul>
-          <li>Test history & statistic</li>
-          <li>Experience points, levelling system</li>
-          <li>Achievements with unlock notifications</li>
-          <li>Login streaks</li>
-          <li>Vocabulary progress</li>
-          <li>Verb ending progress</li>
-          <li>Recommended revision</li>
-        </ul>
-        <h3>Interface &amp; Accessibility</h3>
-        <ul>
-          <li>First-visit welcome quiz</li>
-          <li>Light, dark and Ancient Rome themes, plus preset and custom themes</li>
-          <li>Customisable colours, fonts, and others</li>
-          <li>Macron keyboard</li>
-          <li>Sidebar navigation</li>
-          <li>Music controls and Macron keyboard</li>
-        </ul>
-        <h3>Additional Resources</h3>
-        <ul>
-          <li>Previewable and downloadable verb tables and blank conjugation practice sheets</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="category-card">
-      <h2 class="collapsible-header" id="developmentHeader">Development</h2>
-      <div id="developmentBody" class="info-section">
-        <p>LSA began as a student programming project and has progressively expanded as new programming, Latin and educational ideas have been incorporated into the platform.</p>
-        <p>The project is continually developing, and some features and datasets remain experimental.</p>
-      </div>
-    </section>
-
-    <section class="category-card">
-      <h2>Additional Digital Resource: Margin</h2>
-      <div class="info-section">
-        <p>Margin is a full-stack student organisation website, also made by James Vo. Where LSA helps with Latin, Margin helps keep the rest of school in order: subjects, assignments broken into steps, a timetable calendar, notes, deadlines, exams, habits and a study planner with focus sessions.</p>
-        <div class="link-group"><a href="https://margin-3c85e.web.app/" class="nav-button" target="_blank" rel="noopener noreferrer">Open Margin<span>↗</span></a></div>
-      </div>
-    </section>
-
-  <div class="dashboard-grid">
-    <div class="about-col">
-        <section class="category-card">
-            <h2>James Vo (Class of 2028)</h2>
-            <p class="role">Lead Developer and Project Owner</p>
-            <ul>
-                <li>Website architecture, bug fixing, and ongoing maintenance</li>
+  <section class="dashboard-grid card">
+     <h2>This website's vocabulary is built around Latin Study Aid's own course, the DCC Core Vocabulary and the De Romanis vocabulary index, which is used with permission.</h2>
+   </section>
+  <nav class="page-nav" aria-label="Sections on this page">
+    <div class="page-nav-links">
+      <a href="#part-about">About Latin Study Aid</a>
+      <a href="#part-works">How LSA Works</a>
+      <a href="#part-features">Features</a>
+      <a href="#part-people">Development &amp; Contributors</a>
+      <a href="#part-external">External Resources &amp; Acknowledgements</a>
+      <a href="#part-sources">Sources, Licensing &amp; Permissions</a>
+      <a href="#part-contact">Contact</a>
+      <a href="#part-copyright">Copyright &amp; Intellectual Property</a>
+    </div>
+    <div class="page-nav-actions">
+      <button type="button" class="btn-secondary" id="expandAll">Expand all</button>
+      <button type="button" class="btn-secondary" id="collapseAll">Collapse all</button>
+    </div>
+  </nav>
+  <details class="part" id="part-about" open>
+    <summary><h2 class="part-title">About Latin Study Aid</h2></summary>
+    <div class="part-body">
+      <details class="category-card fold" id="whatIs" open>
+        <summary><h3 class="fold-title">What is Latin Study Aid?</h3></summary>
+        <div class="info-section fold-body">
+          <p>Latin Study Aid (LSA) is a free, non-commercial interactive platform for learning and revising Latin.</p>
+          <p>LSA combines vocabulary, grammar, games, flashcards, progress tracking and revision tools within a single learning environment. Rather than treating Latin vocabulary and grammar as static lists or tables, LSA uses structured data to generate interactive learning activities dynamically.</p>
+          <p>Originally created as a personal programming project, LSA has developed into a broader educational resource with support from the Camberwell Grammar School Latin Department.</p>
+        </div>
+      </details>
+      <details class="category-card fold" id="independence" open>
+        <summary><h3 class="fold-title">Independence &amp; Affiliation</h3></summary>
+        <div class="info-section fold-body">
+          <p>Latin Study Aid (LSA) is an independently developed, free, non-commercial educational project. It is not affiliated with, endorsed by, or officially operated by any textbook publisher, examination board, university or external educational organisation.</p>
+          <p>LSA incorporates original educational material alongside selected third-party resources, which are used under their respective open licences or specific permissions. The inclusion of third-party material does not imply endorsement of LSA by its original creators or publishers.</p>
+          <p>LSA is designed to complement existing Latin courses and educational resources rather than replace them.</p>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="part" id="part-works" open>
+    <summary><h2 class="part-title">How LSA Works</h2></summary>
+    <div class="part-body">
+      <details class="category-card fold" id="idea" open>
+        <summary><h3 class="fold-title">The idea behind LSA</h3></summary>
+        <div class="info-section fold-body">
+          <p>Latin has an enormous amount of existing educational material, but the experience of studying it can involve moving between vocabulary lists, textbooks, grammar tables, worksheets and separate revision tools.</p>
+          <p>LSA explores a different approach: the data contains the information; the learning engine turns that information into an interactive experience.</p>
+          <p>A structured vocabulary entry can therefore be used to generate a flashcard, vocabulary test, game, search result, progress record or personalised revision recommendation without each activity requiring its own separate database.</p>
+          <p>This architecture also allows new resources and learning activities to be added without rebuilding the entire platform.</p>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="part" id="part-features" open>
+    <summary><h2 class="part-title">Features</h2></summary>
+    <div class="part-body">
+      <details class="category-card fold" id="feat-vocab">
+        <summary><h3 class="fold-title">Vocabulary</h3></summary>
+        <div class="info-section fold-body">
+          <ul>
+            <li>Vocabulary database</li>
+            <li>Vocabulary collections: Latin Study Aid, De Romanis, DCC Core Vocabulary and combined vocabulary practice</li>
+            <li>Type-in vocabulary testing</li>
+            <li>Multiple-choice testing</li>
+            <li>Flashcards</li>
+            <li>Hangman</li>
+            <li>Word Scramble</li>
+            <li>Scrabble</li>
+            <li>Vocabulary search and filtering</li>
+            <li>Semantic-domain classification</li>
+            <li>Revision filter for words you are behind on</li>
+          </ul>
+        </div>
+      </details>
+      <details class="category-card fold" id="feat-grammar">
+        <summary><h3 class="fold-title">Grammar</h3></summary>
+        <div class="info-section fold-body">
+          <ul>
+            <li>14-unit progressive grammar course, integrated with vocabulary tools and grammar practice</li>
+            <li>Noun declension practice</li>
+            <li>Pronoun practice</li>
+            <li>Verb-ending practice</li>
+            <li>Verb conjugation tables</li>
+            <li>Verb parsing</li>
+            <li>Grammar progress tracking</li>
+          </ul>
+        </div>
+      </details>
+      <details class="category-card fold" id="feat-progress">
+        <summary><h3 class="fold-title">Progress &amp; Personalisation</h3></summary>
+        <div class="info-section fold-body">
+          <ul>
+            <li>Test history</li>
+            <li>Statistics</li>
+            <li>XP, levels and the level coin</li>
+            <li>Achievements with unlock notifications</li>
+            <li>Daily login streaks</li>
+            <li>Vocabulary progress</li>
+            <li>Grammar progress</li>
+          </ul>
+        </div>
+      </details>
+      <details class="category-card fold" id="feat-interface">
+        <summary><h3 class="fold-title">Interface &amp; Accessibility</h3></summary>
+        <div class="info-section fold-body">
+          <ul>
+            <li>Personalised first-visit setup</li>
+            <li>Light, dark and Ancient Rome themes, plus preset and custom themes</li>
+            <li>Customisable colours, typography, shapes, borders, shadows, textures and animations</li>
+            <li>Contrast checker for custom colours</li>
+            <li>Reduced-motion support</li>
+            <li>Macron keyboard</li>
+            <li>Responsive interface</li>
+            <li>Persistent navigation and music controls</li>
+          </ul>
+        </div>
+      </details>
+      <details class="category-card fold" id="feat-resources">
+        <summary><h3 class="fold-title">Additional Resources</h3></summary>
+        <div class="info-section fold-body">
+          <ul>
+            <li>Previewable and downloadable verb tables and blank conjugation practice sheets</li>
+          </ul>
+          <p>Preview and download printable verb tables and blank conjugation practice sheets.</p>
+          <div class="link-group"><a href="./additionalResources.html" class="nav-button">Explore Additional Resources<span>&rarr;</span></a></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="part" id="part-people" open>
+    <summary><h2 class="part-title">Development &amp; Contributors</h2></summary>
+    <div class="part-body">
+      <details class="category-card fold" id="development" open>
+        <summary><h3 class="fold-title">Development</h3></summary>
+        <div class="info-section fold-body">
+          <p>LSA began as a student programming project and has progressively expanded as new programming, Latin and educational ideas have been incorporated into the platform.</p>
+          <p>The project is continually developing, and some features and datasets remain experimental.</p>
+        </div>
+      </details>
+      <div class="dashboard-grid">
+        <div class="about-col">
+          <details class="category-card fold person">
+            <summary><h3 class="fold-title">James Vo (Class of 2028)</h3><span class="role">Lead Developer and Project Owner</span></summary>
+            <div class="info-section fold-body">
+              <ul>
+                <li>Website architecture, project management and ongoing maintenance</li>
                 <li>Dashboard, Word of the Day, usernames and the first-visit welcome quiz</li>
-                <li>Vocabulary system: Testers, flashcards, games, and dictionary</li>
-                <li>Unified vocabulary database that tags every word by course/unit, semantic domain, part of speech, and more</li>
-                <li>LSA Grammar Course (14 units), with supplementary grammar drills</li>
-                <li>Grammar drills: noun, pronoun and verb endings and the Verb Parser</li>
-                <li>Experience points and levelling system, login streaks, achievements, Previous Tests, statistics and progress tracking</li>
-                <li>Design system and UI theme customisation</li>
+                <li>Vocabulary system: Type-in Tester, Multiple Choice, Flashcards, Hangman, Word Scramble, Scrabble and the searchable Vocabulary Database</li>
+                <li>Unified vocabulary database that tags every word by course, unit and semantic domain (Latin Study Aid course and DCC Core Vocabulary)</li>
+                <li>Grammar Course (14 units), with links between each unit, the vocabulary tools and the grammar drills</li>
+                <li>Grammar drills: noun, pronoun and verb endings (1D and 2D tables) and the Verb Parser</li>
+                <li>XP, levels and the level coin, login streaks, achievements and unlock notifications, Previous Tests, statistics and progress tracking</li>
+                <li>Design system and theme customisation: presets, custom colours, fonts, shapes, shadows, textures, motion settings and a contrast checker</li>
+                <li>Shared interface toolkit: icons, toasts, confirm dialogs, animated counters, sidebar navigation and the macron keyboard</li>
                 <li>Music library and the integrated music player</li>
                 <li>Additional Resources page (verb tables and practice sheets), sample tests and the Beta Archive</li>
+                <li>Verb ending, achievement, quote, music and vocabulary databases</li>
                 <li>Code refactoring, performance work, troubleshooting, documentation and development logs</li>
-                <li>Project management, social networking</li>
-            </ul>
-        </section>
-        <section class="category-card">
-            <h2>Additional Acknowledgements</h2>
-            <ul>
-                <li>AI tools, including ChatGPT and Claude, for brainstorming, code debugging assistance, formatting suggestions, colour picking and complex JavaScript logic.</li>
-                <li>Pixabay creators for the royalty-free music used within the website under the Pixabay Content Licence (credited individually on the Music Library page).</li>
-            </ul>
-        </section>
-        <section class="category-card">
-            <h2>External Resources &amp; Tools</h2>
-            <p>LSA also builds upon resources created by other individuals and organisations. These are not claimed as original LSA work and are credited separately in the Sources &amp; Licensing section below.</p>
-            <p>External tools, open-source resources and publicly licensed datasets have been used where appropriate. Their respective licences and attribution requirements are retained.</p>
-            <p>AI tools have also been used during development for activities such as brainstorming, debugging, data transformation assistance and formatting. The design, implementation, review and final integration of the project remain the responsibility of the LSA developer.</p>
-        </section>
-        <section class="category-card">
-            <h2>Acknowledgements</h2>
-            <p>LSA would not have developed into its current form without the teachers, students, testers, contributors and creators of the open educational resources that have informed the project.</p>
-            <p>Particular thanks to those who have provided feedback, identified problems, suggested improvements or contributed material during development.</p>
-        </section>
-    </div>
-    <div class="about-col">
-        <section class="category-card">
-            <h2>Ned Bolch (Class of 2028)</h2>
-            <p class="role">Entrepreneur</p>
-            <ul>
-                <li>Project organisation and meeting organiser</li>
-                <li>Nouns, verbs and pronoun pages in Beta-version pages</li>
-                <li>Beta testing</li>
-            </ul>
-        </section>
-        <section class="category-card">
-            <h2>Chris Ran (Class of 2028)</h2>
-            <p class="role">Developer</p>
-            <ul>
+              </ul>
+            </div>
+          </details>
+          <details class="category-card fold person">
+            <summary><h3 class="fold-title">Chris Ran (Class of 2028)</h3><span class="role">Developer</span></summary>
+            <div class="info-section fold-body">
+              <ul>
                 <li>'Nouns Endings Condensed' page</li>
                 <li>'Pronouns Condensed' page</li>
                 <li>'Verb Endings Condensed' page</li>
                 <li>Beta testing</li>
-            </ul>
-        </section>
-        <section class="category-card">
-            <h2>Marcus Lai (Class of 2028)</h2>
-            <p class="role">Beta-tester</p>
-            <ul>
-                <li>Project organisation and meeting doccumentation</li>
-            </ul>
-        </section>
-        <section class="category-card">
-            <h2>Eason Y Zhang (Class of 2028)</h2>
-            <p class="role">Beta-tester and developer</p>
-            <ul>
+              </ul>
+            </div>
+          </details>
+        </div>
+        <div class="about-col">
+          <details class="category-card fold person">
+            <summary><h3 class="fold-title">Ned Bolch (Class of 2028)</h3><span class="role">Entrepreneur</span></summary>
+            <div class="info-section fold-body">
+              <ul>
+                <li>Getting people involved</li>
+                <li>Nouns, verbs and pronoun pages in Beta-version pages</li>
+                <li>Beta testing</li>
+              </ul>
+            </div>
+          </details>
+          <details class="category-card fold person">
+            <summary><h3 class="fold-title">Eason Y Zhang (Class of 2028)</h3><span class="role">Beta-tester and developer</span></summary>
+            <div class="info-section fold-body">
+              <ul>
                 <li>Beta testing</li>
                 <li>Troubleshooting and bug-fixing</li>
-            </ul>
-        </section>
-        <section class="category-card">
-            <h2>Felix Deng (Class of 2028)</h2>
-            <ul>
-                <li>'Blank Latin Verb Practice Sheets' PDF in Additional Resources</li>
-            </ul>
-        </section>
-        
-        <section class="category-card">
-            <h2>Eamon Reilly (Class of 2029)</h2>
-            <p class="role">Developer</p>
-            <ul>
+              </ul>
+            </div>
+          </details>
+          <details class="category-card fold person">
+            <summary><h3 class="fold-title">Chiron Liu (Class of 2028)</h3><span class="role">Beta-tester</span></summary>
+            <div class="info-section fold-body">
+              <ul>
+                <li>Beta testing</li>
+              </ul>
+            </div>
+          </details>
+          <details class="category-card fold person">
+            <summary><h3 class="fold-title">Eamon Reilly (Class of 2029)</h3><span class="role">Developer</span></summary>
+            <div class="info-section fold-body">
+              <ul>
                 <li>Bracket and Labelling page</li>
                 <li>Beta testing</li>
-            </ul>
-        </section>
-        <section class="category-card">
-            <h2>Aran Ganesvaran (Class of 2028)</h2>
-            <p class="role">Visual Designer</p>
-            <ul>
+              </ul>
+            </div>
+          </details>
+          <details class="category-card fold person">
+            <summary><h3 class="fold-title">Aran Ganesvaran (Class of 2028)</h3><span class="role">Visual Designer</span></summary>
+            <div class="info-section fold-body">
+              <ul>
                 <li>Website banner design</li>
-            </ul>
-        </section>
-    </div>
-  </div>
-
-  <section class="category-card">
-    <h2>Additional Resources</h2>
-    <p>Printable verb tables and blank practice sheets can be previewed and downloaded on the Additional Resources page.</p>
-    <div class="link-group">
-      <a href="./additionalResources.html" class="nav-button">Open Additional Resources<span>&rarr;</span></a>
-    </div>
-  </section>
-
-  <section class="category-card" id="copyright">
-    <h2>Copyright &amp; Intellectual Property</h2>
-    <div class="info-section">
-      <p>&copy; 2026 James Vo. All rights reserved.</p>
-      <p>All content on Latin Study Aid that is not the work of other people is the intellectual property of its creator, and all rights are reserved. This includes the website code, interface and visual design, learning, testing, XP and achievement systems, database architecture and structure, original educational text, explanations and practice material, and original courses, tables and resources published on this site.</p>
-      <p>No part of this original material may be copied, redistributed, republished, sold or used to create derivative works without written permission.</p>
-      <p>This does not apply to third-party material. Resources created by others, such as the Dickinson College Commentaries Core Vocabulary, Whitaker's Words and the music of the Pixabay creators, remain the property of their respective owners and are used under their own licences, which are listed under Sources &amp; Licensing below. Nothing in this notice changes those licences or claims ownership of those resources.</p>
-    </div>
-  </section>
-
-    <section class="category-card">
-      <h2 class="collapsible-header" id="statusHeader">Project Status</h2>
-      <div id="statusBody" class="info-section">
-        <p>LSA is an independently developed educational project and is not an official product of any textbook publisher, examination board, university or other external organisation unless explicitly stated otherwise.</p>
-        <p>The current public demonstration version focuses on independently reusable, openly licensed and original material. Additional curriculum-specific resources are being investigated separately, and material requiring permission is not included in the public demonstration dataset unless appropriate rights have been established.</p>
+              </ul>
+            </div>
+          </details>
+          <details class="category-card fold person">
+            <summary><h3 class="fold-title">Rowan Li (Class of 2028)</h3><span class="role">Beta-tester</span></summary>
+            <div class="info-section fold-body">
+              <ul>
+                <li>Beta testing</li>
+              </ul>
+            </div>
+          </details>
+        </div>
       </div>
-    </section>
-
-    <section class="category-card">
-      <h2 class="collapsible-header" id="licensingHeader">Sources &amp; Licensing</h2>
-      <div id="licensingBody" class="info-section">
-        <h3>Overview</h3>
-        <p>Latin Study Aid incorporates original material, independently structured data and material derived from external resources.</p>
-        <p>LSA does not claim ownership of third-party material. External resources remain subject to their respective licences and attribution requirements.</p>
-        <p>Where possible, source and licensing information is retained alongside the relevant data so that the provenance of vocabulary and other resources can be identified.</p>
-
-        <h3>DCC Core Vocabulary</h3>
-        <p>Source: Dickinson College Commentaries (DCC)<br>Resource: Core Vocabulary<br>Licence: CC BY-SA 3.0 Unported</p>
-        <p>The DCC Core Vocabulary is incorporated into LSA under its stated Creative Commons licence.</p>
-        <p>LSA adds its own learning functionality and organisational metadata around the vocabulary, including interactive testing, flashcards, semantic-domain classification and other learning tools.</p>
-        <p>The LSA-added interface, code and educational systems should not be interpreted as part of the original DCC resource.</p>
-        <h4>Attribution</h4>
-        <p>Latin Core Vocabulary from Dickinson College Commentaries, licensed under CC BY-SA 3.0 Unported.<br>Original resource: Dickinson College Commentaries &mdash; Core Vocabulary<br><a href="https://dcc.dickinson.edu/latin-core-list1" style="color: var(--accent, #4f46e5);">https://dcc.dickinson.edu/latin-core-list1</a></p>
-
-        <h3>Whitaker's Words</h3>
-        <p>Source: Whitaker's Words / associated open-source resources</p>
-        <p>Whitaker's Words is used as a lexical and morphological resource within LSA's broader Latin data architecture.</p>
-        <p>Where material is derived from a particular implementation, conversion or derivative dataset, the relevant source and licence information is retained rather than treating the resulting data as LSA-original.</p>
-        <p><a href="https://latin-words.com/" style="color: var(--accent, #4f46e5);">https://latin-words.com/</a></p>
-
-        <h3>Other Open Resources</h3>
-        <p>Additional datasets may be incorporated into LSA where their licences permit the intended use. For each resource, LSA aims to record:</p>
-        <ul>
-          <li>original source</li>
-          <li>author/organisation where known</li>
-          <li>applicable licence</li>
-          <li>attribution requirements</li>
-          <li>modifications made by LSA</li>
-          <li>date/version where relevant</li>
-        </ul>
-        <p>Different resources may have different licences. The licence of one dataset does not automatically apply to another.</p>
-
-        <h3>LSA Original Material</h3>
-        <p>The following are original LSA work unless otherwise indicated:</p>
-        <ul>
-          <li>LSA website code</li>
-          <li>interface design</li>
-          <li>learning systems</li>
-          <li>testing systems</li>
-          <li>XP and achievement systems</li>
-          <li>statistics and progress systems</li>
-          <li>database architecture</li>
-          <li>semantic-domain framework</li>
-          <li>original educational explanations</li>
-          <li>original practice material</li>
-          <li>original UI components</li>
-          <li>LSA-specific data transformations and organisation</li>
-        </ul>
-        <p>Third-party material incorporated into these systems remains subject to its own licensing.</p>
-
-        <h3>Material Requiring Permission</h3>
-        <p>Some Latin educational resources are associated with commercial textbooks, courses or other copyrighted publications.</p>
-        <p>LSA does not assume that educational or non-commercial use automatically grants permission to reproduce such material publicly.</p>
-        <p>Accordingly, material for which public redistribution rights have not been established is kept separate from the public demonstration dataset while permission or other appropriate rights are investigated.</p>
-        <p>This particularly applies to course-specific material where the underlying vocabulary lists, exercises, practice sentences or translations may be associated with copyrighted educational resources.</p>
-      </div>
-    </section>
-
+    </div>
+  </details>
+  <details class="part" id="part-external" open>
+    <summary><h2 class="part-title">External Resources &amp; Acknowledgements</h2></summary>
+    <div class="part-body">
+      <details class="category-card fold" id="margin" open>
+        <summary><h3 class="fold-title">Other Projects: Margin</h3></summary>
+        <div class="info-section fold-body">
+          <p>Margin is a full-stack student organisation website, also made by James Vo. Where LSA helps with Latin, Margin helps keep the rest of school in order: subjects, assignments broken into steps, a timetable calendar, notes, deadlines, exams, habits and a study planner with focus sessions.</p>
+          <div class="link-group"><a href="https://margin-3c85e.web.app/" class="nav-button" target="_blank" rel="noopener noreferrer">Open Margin<span>&#8599;</span></a></div>
+        </div>
+      </details>
+      <details class="category-card fold" id="tools" open>
+        <summary><h3 class="fold-title">Development Tools &amp; Acknowledgements</h3></summary>
+        <div class="info-section fold-body">
+          <p>LSA builds upon resources created by other individuals and organisations. These are not claimed as original LSA work and are credited in the Sources, Licensing &amp; Permissions section below.</p>
+          <p>External tools, open-source resources and publicly licensed datasets have been used where appropriate. Their respective licences and attribution requirements are retained.</p>
+          <p>AI tools, including ChatGPT and Claude, were used during development for brainstorming, debugging assistance, formatting suggestions, data transformation and assistance with complex programming logic. The design decisions, implementation, review, testing and final integration of the project remain the responsibility of the LSA developer.</p>
+          <p>Music used within LSA is sourced from individual Pixabay contributors and is used in accordance with the applicable Pixabay Content Licence. Individual creators are credited on the <a href="./music/music.html" style="color: var(--accent-text, var(--accent));">Music Library</a> page.</p>
+        </div>
+      </details>
+      <details class="category-card fold" id="thanks" open>
+        <summary><h3 class="fold-title">Acknowledgements</h3></summary>
+        <div class="info-section fold-body">
+          <p>LSA would not have developed into its current form without the teachers, students, testers, contributors and creators of the open educational resources that have informed the project.</p>
+          <p>Particular thanks to those who have provided feedback, identified problems, suggested improvements or contributed material during development.</p>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="part" id="part-sources" open>
+    <summary><h2 class="part-title">Sources, Licensing &amp; Permissions</h2></summary>
+    <div class="part-body">
+      <details class="category-card fold" id="src-overview" open>
+        <summary><h3 class="fold-title">Overview</h3></summary>
+        <div class="info-section fold-body">
+          <p>Latin Study Aid incorporates original material, independently structured data and material derived from external resources.</p>
+          <p>LSA does not claim ownership of third-party material. External resources remain subject to their respective licences and attribution requirements.</p>
+          <p>Where possible, source and licensing information is retained alongside the relevant data so that the provenance of vocabulary and other resources can be identified.</p>
+        </div>
+      </details>
+      <details class="category-card fold" id="src-dcc" open>
+        <summary><h3 class="fold-title">DCC Core Vocabulary</h3></summary>
+        <div class="info-section fold-body">
+          <p>Source: Dickinson College Commentaries<br>Resource: Latin Core Vocabulary<br>Licence: Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)<br>Modifications: LSA reorganises the vocabulary and adds its own course tags, unit ordering and semantic-domain classifications.</p>
+          <p>LSA incorporates material from the DCC Core Vocabulary under the terms of its Creative Commons licence.</p>
+          <p>LSA adds independently developed learning functionality and organisational metadata, including interactive testing, flashcards, semantic-domain classification and other learning tools.</p>
+          <p>The original DCC material remains subject to its own licence. The inclusion of this material does not mean that the entirety of LSA is licensed under CC BY-SA.</p>
+          <p><a href="https://creativecommons.org/licenses/by-sa/3.0/" style="color: var(--accent-text, var(--accent));" target="_blank" rel="noopener noreferrer">Creative Commons BY-SA 3.0 Unported</a></p>
+          <h4>Attribution</h4>
+          <p>Latin Core Vocabulary from Dickinson College Commentaries, licensed under CC BY-SA 3.0 Unported.<br>Original resource: Dickinson College Commentaries &mdash; Core Vocabulary<br><a href="https://dcc.dickinson.edu/latin-core-list1" style="color: var(--accent-text, var(--accent));" target="_blank" rel="noopener noreferrer">https://dcc.dickinson.edu/latin-core-list1</a></p>
+        </div>
+      </details>
+      <details class="category-card fold" id="src-whitaker" open>
+        <summary><h3 class="fold-title">Whitaker's Words</h3></summary>
+        <div class="info-section fold-body">
+          <p>Source: Whitaker's Words / associated open-source resources</p>
+          <p>Whitaker's Words is used as a lexical and morphological resource within LSA's broader Latin data architecture.</p>
+          <p>Where material is derived from a particular implementation, conversion or derivative dataset, the relevant source and licence information is retained rather than treating the resulting data as LSA-original.</p>
+          <p>The specific implementation or derivative dataset used, its creator and its licence will be identified here once verified. No single licence is assumed to apply to every version of Whitaker's Words.</p>
+          <p><a href="https://latin-words.com/" style="color: var(--accent-text, var(--accent));" target="_blank" rel="noopener noreferrer">https://latin-words.com/</a></p>
+        </div>
+      </details>
+      <details class="category-card fold" id="src-deromanis" open>
+        <summary><h3 class="fold-title">de Romanis &mdash; Vocabulary Index</h3></summary>
+        <div class="info-section fold-body">
+          <!-- Publication year: check against the book's copyright page. Update the wording below to match any conditions Bloomsbury gives. -->
+          <p>Source: <a href="https://www.bloomsbury.com/uk/de-romanis-book-3-9781350462670/" style="color: var(--accent-text, var(--accent));" target="_blank" rel="noopener noreferrer">de Romanis Book 3: scriptores</a><br>Editors: Katharine Radice, Angela Cheetham, Sonya Kirk and George Lord<br>Publication year: 2025<br>Publisher: Bloomsbury Academic, an imprint of Bloomsbury Publishing Plc<br>Material referenced: Pages 272&ndash;283<br>Permission: Gratis permission granted by Bloomsbury Publishing.</p>
+          <p>Latin Study Aid has received permission from Bloomsbury Publishing to use specified material from pages 272&ndash;283 of <a href="https://www.bloomsbury.com/uk/de-romanis-book-3-9781350462670/" style="color: var(--accent-text, var(--accent));" target="_blank" rel="noopener noreferrer">de Romanis Book 3: scriptores</a>, as outlined in the original permission request.</p>
+          <p>The intended use is to incorporate Latin vocabulary entries and their associated chapter references into LSA's vocabulary database, supporting the organisation and filtering of vocabulary within its interactive learning tools.</p>
+          <p>LSA does not reproduce the textbook's translations, example sentences, exercises, explanations or other textbook content as part of this use.</p>
+          <p>The original textbook material remains the intellectual property of its respective rights holders. LSA's independently developed interface, learning tools and additional functionality are separate from the original publication.</p>
+          <h4>Attribution</h4>
+          <p>Vocabulary-index material from <a href="https://www.bloomsbury.com/uk/de-romanis-book-3-9781350462670/" style="color: var(--accent-text, var(--accent));" target="_blank" rel="noopener noreferrer">de Romanis Book 3: scriptores</a>, edited by Katharine Radice, Angela Cheetham, Sonya Kirk and George Lord, published by Bloomsbury Academic, an imprint of Bloomsbury Publishing Plc. Used with permission.</p>
+        </div>
+      </details>
+      <details class="category-card fold" id="src-other" open>
+        <summary><h3 class="fold-title">Other Open Resources</h3></summary>
+        <div class="info-section fold-body">
+          <p>Additional datasets may be incorporated into LSA where their licences permit the intended use. Each one is recorded as described under Licensing &amp; Attribution Principles below.</p>
+          <p>Different resources may have different licences. The licence of one dataset does not automatically apply to another.</p>
+        </div>
+      </details>
+      <details class="category-card fold" id="src-thirdparty" open>
+        <summary><h3 class="fold-title">Third-Party Material &amp; Permissions</h3></summary>
+        <div class="info-section fold-body">
+          <p>Some Latin educational resources are associated with commercial textbooks, courses and other copyrighted publications.</p>
+          <p>LSA does not assume that educational or non-commercial use automatically grants permission to reproduce or redistribute copyrighted material.</p>
+          <p>Third-party resources are therefore incorporated only where their applicable licences, permissions or other legal rights allow the intended use.</p>
+          <p>Where specific permission has been granted, its scope and conditions are respected. Such material is separately identified and attributed within this page.</p>
+          <p>For example, selected vocabulary and chapter-reference material from de Romanis Book 3: scriptores is used under permission granted by Bloomsbury Publishing. This permission applies to the specified source material and does not extend automatically to other content from the De Romanis textbooks.</p>
+          <p>Other curriculum-specific vocabulary, exercises, translations and educational materials are included only where the applicable licence, permission or other legal basis allows their intended use.</p>
+        </div>
+      </details>
+      <details class="category-card fold" id="src-original" open>
+        <summary><h3 class="fold-title">LSA Original Work &amp; Development</h3></summary>
+        <div class="info-section fold-body">
+          <p>The following components are original LSA work unless otherwise indicated:</p>
+          <ul>
+            <li>Website code and implementation.</li>
+            <li>Interface and visual design.</li>
+            <li>Learning and assessment systems.</li>
+            <li>Vocabulary testing and revision functionality.</li>
+            <li>Grammar testing and practice systems.</li>
+            <li>XP, achievement and progression systems.</li>
+            <li>Statistics and progress-tracking functionality.</li>
+            <li>Database architecture and independently developed data structures.</li>
+            <li>Original educational explanations and practice material.</li>
+            <li>Original grammar courses, tables and resources.</li>
+            <li>LSA-specific software, algorithms and interactive components.</li>
+          </ul>
+          <p>LSA also develops its own organisational metadata, classifications and learning functionality around third-party resources where permitted. The inclusion, transformation or organisation of third-party material does not transfer ownership of that underlying material to LSA. Each external resource remains subject to its own licence or permission conditions.</p>
+        </div>
+      </details>
+      <details class="category-card fold" id="src-principles" open>
+        <summary><h3 class="fold-title">Licensing &amp; Attribution Principles</h3></summary>
+        <div class="info-section fold-body">
+          <p>LSA uses a combination of original material, openly licensed resources and third-party material incorporated under specific permissions.</p>
+          <p>For each external resource, LSA aims to identify:</p>
+          <ul>
+            <li>Original author, creator or organisation.</li>
+            <li>Source publication or resource.</li>
+            <li>Applicable licence or permission.</li>
+            <li>Required attribution.</li>
+            <li>Modifications or adaptations made by LSA.</li>
+            <li>Relevant publication date or version.</li>
+          </ul>
+          <p>Different resources may be subject to different licensing conditions. Permission to use one resource does not imply permission to use other materials from the same publisher or organisation.</p>
+          <p>Where third-party material is incorporated, its original ownership and applicable rights are acknowledged. LSA's own software and independently developed educational functionality remain distinct from the underlying third-party resources.</p>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="part" id="part-contact" open>
+    <summary><h2 class="part-title">Contact</h2></summary>
+    <div class="part-body">
+      <details class="category-card fold" id="contact" open>
+        <summary><h3 class="fold-title">Get in touch</h3></summary>
+        <div class="info-section fold-body">
+          <p>Questions, feedback, bug reports, suggestions, corrections to vocabulary or attribution, and requests for permission are all welcome. You can contact Latin Study Aid about anything at <a href="mailto:LatinVocabTester@outlook.com" style="color: var(--accent-text, var(--accent));">LatinVocabTester@outlook.com</a>.</p>
+          <p>If you are reporting a bug, it helps to mention which page you were on, what you clicked and which browser you were using.</p>
+          <div class="link-group"><a href="mailto:LatinVocabTester@outlook.com" class="nav-button">Email LatinVocabTester@outlook.com<span>&#9993;</span></a></div>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="part" id="part-copyright" open>
+    <summary><h2 class="part-title">Copyright &amp; Intellectual Property</h2></summary>
+    <div class="part-body">
+      <details class="category-card fold" id="copyright" open>
+        <summary><h3 class="fold-title">Copyright notice</h3></summary>
+        <div class="info-section fold-body">
+          <p>&copy; 2026 James Vo. All rights reserved in original LSA material, except where otherwise indicated.</p>
+          <p>Unless otherwise stated, the original software, interface design, visual assets, educational explanations, original practice material, learning systems and other independently developed content within Latin Study Aid are the work of its developer.</p>
+          <p>These original materials may not be copied, redistributed, republished, sold or adapted without prior permission, except where otherwise permitted by applicable law.</p>
+          <p>This notice does not apply to third-party resources incorporated into LSA. Material from organisations and creators such as Dickinson College Commentaries, Whitaker's Words, Bloomsbury Publishing and individual Pixabay contributors remains subject to its respective copyright, licence or permission conditions.</p>
+          <p>Nothing in this notice overrides the rights granted to users under applicable third-party licences. The relevant sources, licences, permissions and attribution information are identified in the Sources, Licensing &amp; Permissions section above.</p>
+        </div>
+      </details>
+    </div>
+  </details>
 </div>
 
 <script src="./achievementData.js"></script>
 <script>
-function makeCollapsible(headerId, bodyId, startCollapsed = false) {
-    const header = document.getElementById(headerId);
-    const body = document.getElementById(bodyId);
-    if (!header || !body) return;
+const allFolds = () => [...document.querySelectorAll("details")];
 
-    const arrow = document.createElement("span");
-    arrow.className = "collapse-arrow";
-    header.prepend(arrow);
-
-    let collapsed = startCollapsed;
-    function apply() {
-        body.classList.toggle("collapsible-hidden", collapsed);
-        arrow.textContent = collapsed ? "▶" : "▼";
+// Links such as about.html#copyright open the section they point at.
+function openHashTarget() {
+    const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    if (!target) return;
+    for (let node = target; node; node = node.parentElement) {
+        if (node.tagName === "DETAILS") node.open = true;
     }
-
-    header.addEventListener("click", () => {
-        collapsed = !collapsed;
-        apply();
-    });
-    apply();
+    target.scrollIntoView({ block: "start" });
 }
 
-makeCollapsible("whatIsHeader", "whatIsBody", true);
-makeCollapsible("ideaHeader", "ideaBody", true);
-makeCollapsible("includesHeader", "includesBody", true);
-makeCollapsible("developmentHeader", "developmentBody", true);
-makeCollapsible("statusHeader", "statusBody", true);
-makeCollapsible("licensingHeader", "licensingBody", true);
+document.querySelectorAll(".page-nav-links a").forEach(link => link.addEventListener("click", () => setTimeout(openHashTarget, 0)));
+document.getElementById("expandAll").addEventListener("click", () => allFolds().forEach(d => { d.open = true; }));
+document.getElementById("collapseAll").addEventListener("click", () => allFolds().forEach(d => { d.open = false; }));
+window.addEventListener("hashchange", openHashTarget);
+// A closed section would print as just its heading, so open everything for printing.
+window.addEventListener("beforeprint", () => allFolds().forEach(d => { d.open = true; }));
+window.addEventListener("load", openHashTarget);
 </script>
 </body>
 </html>
